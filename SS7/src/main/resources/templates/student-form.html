@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>SS7 - Nhập sinh viên</title>
+</head>
+<body>
+<h2>Form kiểm thử StudentDTO</h2>
+
+<div th:if="${successMessage}" style="color: green; margin-bottom: 12px;">
+    <p th:text="${successMessage}"></p>
+</div>
+
+<form th:action="@{/students}" th:object="${student}" method="post">
+    <div>
+        <label>Mã sinh viên (VD: SV0001):</label><br>
+        <input type="text" th:field="*{studentCode}">
+        <div style="color: red;" th:if="${#fields.hasErrors('studentCode')}" th:errors="*{studentCode}"></div>
+    </div>
+    <br>
+    <div>
+        <label>Họ tên:</label><br>
+        <input type="text" th:field="*{fullName}">
+        <div style="color: red;" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
+    </div>
+    <br>
+
+    <div>
+        <label>Chuyên ngành:</label><br>
+        <input type="text" th:field="*{major}">
+        <div style="color: red;" th:if="${#fields.hasErrors('major')}" th:errors="*{major}"></div>
+    </div>
+    <br>
+
+    <div>
+        <label>Tuổi:</label><br>
+        <input type="number" th:field="*{age}">
+        <div style="color: red;" th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></div>
+    </div>
+    <br>
+
+    <div>
+        <label>GPA (0.0 - 10.0):</label><br>
+        <input type="number" step="0.1" th:field="*{gpa}">
+        <div style="color: red;" th:if="${#fields.hasErrors('gpa')}" th:errors="*{gpa}"></div>
+    </div>
+    <br>
+
+    <button type="submit">Gửi</button>
+</form>
+</body>
+</html>
